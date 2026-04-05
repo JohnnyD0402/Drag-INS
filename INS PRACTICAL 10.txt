@@ -1,0 +1,89 @@
+INS PRACTICAL 10
+Aim
+
+1. To setup and configure IDS (Intrusion Detection System) using Snort.
+
+Theory
+
+2. IDS is a security system used to monitor network traffic.
+3. It helps detect unauthorized access and malicious activities.
+4. Snort is an open-source Network Intrusion Detection System.
+5. It analyzes packets and generates alerts when suspicious activity is detected.
+
+Practical Steps
+
+6. Download Snort from https://www.snort.org/downloads/snort
+
+7. Download Snort Rules from https://www.snort.org/downloads
+
+8. Download Npcap from https://npcap.com
+
+9. Install Npcap and Snort on the system.
+
+10. Extract the downloaded Snort rules package.
+
+11. Open Command Prompt and go to Snort folder
+
+cd C:\Snort\bin
+
+12. Verify installation using command
+
+snort -V
+
+13. Open the folder
+
+C:\Snort\rules
+
+and replace old rules with the downloaded rules.
+
+14. Open configuration file
+
+C:\Snort\etc\snort.conf
+
+15. Configure HOME_NET
+
+ipvar HOME_NET 192.168.0.0/16
+
+16. Set EXTERNAL_NET
+
+ipvar EXTERNAL_NET !$HOME_NET
+
+17. Set rule path
+
+var RULE_PATH C:\Snort\rules
+
+18. Set log directory
+
+config logdir: C:\Snort\log
+
+19. Identify network interface
+
+snort -W
+
+20. Test configuration
+
+snort -i 5 -c C:\Snort\etc\snort.conf -T
+
+21. Start Snort in IDS mode
+
+snort -i 5 -c C:\Snort\etc\snort.conf -A console
+
+22. Open file
+
+C:\Snort\rules\local.rules
+
+Add rules:
+
+alert icmp any any -> any any (msg:"ICMP alert test"; sid:1000001;)
+alert udp any any -> any any (msg:"UDP alert test"; sid:1000002;)
+alert tcp any any -> any any (msg:"TCP alert test"; sid:1000003;)
+
+23. Generate test traffic
+
+ping 192.168.56.1
+
+24. Snort will display alerts on the console.
+
+25. Check logs in
+
+C:\Snort\log
